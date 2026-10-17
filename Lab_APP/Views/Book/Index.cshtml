@@ -1,0 +1,14 @@
+@model List<Book>
+
+
+<h2>Książki</h2>
+<table class="table">
+    <thead><tr><th>Tytuł</th><th>Autor</th><th>Rok</th><th>Cena</th></tr></thead>
+    <tbody>
+    @foreach (var b in @Model)
+    {
+        <partial model=@b name="_BookRow"></partial>
+       
+    }
+    </tbody>
+</table>
