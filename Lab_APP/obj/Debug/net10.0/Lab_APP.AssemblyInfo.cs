@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Lab_APP")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+080c864d698f49f5b9f769638fd3c33f79440e0a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c89a09416efc647037ffe00ca7299824f17fe465")]
 [assembly: System.Reflection.AssemblyProductAttribute("Lab_APP")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Lab_APP")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
