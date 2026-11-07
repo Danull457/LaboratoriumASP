@@ -1,6 +1,10 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Lab_APP.Models;
+using Microsoft.AspNetCore.Mvc.ActionConstraints;
+using Microsoft.AspNetCore.Mvc.ApiExplorer;
+using Microsoft.AspNetCore.Mvc.Controllers;
+using Microsoft.AspNetCore.Mvc.Infrastructure;
 
 namespace Lab_APP.Controllers;
 
@@ -9,6 +13,26 @@ public class HomeController : Controller
     public IActionResult Index()
     {
         return View();
+    }
+
+    public IActionResult Routes([FromServices] IActionDescriptorCollectionProvider provider)
+    {
+        var routes = provider.ActionDescriptors.Items.OfType<ControllerActionDescriptor>()
+            .Select(r =>
+            {
+                return new RoutInfo()
+                {
+                    Pattern = "/" + (r.AttributeRouteInfo?.Template ?? "konwecjonalna"),
+                    Action = r.ActionName,
+                    Controller = r.ControllerName,
+                    Methods = string.Join(",",
+                        r.ActionConstraints?.OfType<HttpMethodActionConstraint>()
+                            .SelectMany(c => c.HttpMethods ?? ["*"]) ?? Array.Empty<string>()
+                    ),
+                    Area = r.RouteValues.TryGetValue("area", out var area) ? area : null
+                };
+            });
+        return View(routes);
     }
 
     public IActionResult Privacy()

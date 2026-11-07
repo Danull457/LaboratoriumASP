@@ -58,9 +58,9 @@ public class IsbnAttribute : ValidationAttribute
                     suma += cyfra * 3;
                 }
             }
-            int cyfraKontrolna = (10 - suma % 10) % 10;
+            int cyfraKontrolna = suma % 10;
 
-            if (cyfraKontrolna != isbn[12] - '0')
+            if (cyfraKontrolna == 0)
             {
                 ErrorMessage = "Nieprawidłowa suma kontrolna ISBN-13";
                 return false;

@@ -38,4 +38,36 @@ public class BookController : Controller
         TempData["Success"] = "Book created";
         return RedirectToAction("Index");
     }
+
+    public async Task<IActionResult> ByYear(int year)
+    {
+        var startDate = new DateTime(year, 1, 1);
+        var endDate = new DateTime(year + 1, 1, 1);
+        
+        var books = BookStoreMemory.Books
+            .Where(b => b.PublicationDate >= startDate &&
+                        b.PublicationDate < endDate)
+            .ToList();
+
+        return View("Index", books);
+    }
+
+    public async Task<IActionResult> ByIsbn(string isbn)
+    {
+        var book = BookStoreMemory.Books
+            .FirstOrDefault(b => b.Isbn.Replace("-", "") == isbn);
+
+        if (book == null)
+        {
+            return NotFound();
+        }
+
+        return RedirectToAction("Details", new { id = book.Id });
+    }
+    
+    public IActionResult Docs(string? path)
+    {
+        ViewBag.Path = path;
+        return View();
+    }
 }
