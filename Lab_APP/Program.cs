@@ -1,4 +1,8 @@
+using Lab_APP.Models;
+
 namespace Lab_APP;
+
+
 
 public class Program
 {
@@ -8,8 +12,12 @@ public class Program
 
         // Add services to the container.
         builder.Services.AddControllersWithViews();
+        
+        builder.Services.AddSingleton<RequestStats>(); 
 
         var app = builder.Build();
+        
+        app.UseMiddleware<RequestTimingMiddleware>();
 
         // Configure the HTTP request pipeline.
         if (!app.Environment.IsDevelopment())
@@ -25,6 +33,11 @@ public class Program
         app.UseAuthorization();
 
         app.MapStaticAssets();
+        
+        app.MapControllerRoute(
+            
+            name: "admin-area",
+            pattern: "{area:exists}/{controller=Dashboard}/{action=Index}/{id?}");
         app.MapControllerRoute("books-by-year", "books/year/{year:int:min(1450)}",
             new { controller = "Book", action = "ByYear" });                    // ograniczenie int + min
         app.MapControllerRoute("books-by-isbn", "books/isbn/{isbn:regex(^\\d{{13}}$)}",

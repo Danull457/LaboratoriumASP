@@ -1,0 +1,30 @@
+<h1>Dodaj autora</h1>
+
+<form asp-area="Admin"
+      asp-controller="Authors"
+      asp-action="Create"
+      method="post">
+
+    <div class="mb-3">
+        <label for="name" class="form-label">
+            Imię i nazwisko autora:
+        </label>
+
+        <input type="text"
+               name="name"
+               id="name"
+               class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Dodaj
+    </button>
+
+    <a asp-area="Admin"
+       asp-controller="Authors"
+       asp-action="Index"
+       class="btn btn-secondary">
+        Powrót
+    </a>
+
+</form>

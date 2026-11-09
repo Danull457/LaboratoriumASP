@@ -14,6 +14,12 @@ public class HomeController : Controller
     {
         return View();
     }
+    public IActionResult Docs(string? path)
+    {
+        ViewBag.Path = path;
+
+        return View();
+    }
 
     public IActionResult Routes([FromServices] IActionDescriptorCollectionProvider provider)
     {
