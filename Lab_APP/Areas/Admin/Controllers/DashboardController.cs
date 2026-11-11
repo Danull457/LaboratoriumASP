@@ -1,3 +1,4 @@
+using Lab_APP.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Lab_APP.Areas.Admin.Controllers;
@@ -6,8 +7,18 @@ namespace Lab_APP.Areas.Admin.Controllers;
     [Area("Admin")]
     public class DashboardController : Controller
     {
+      
+        private readonly RequestCounter _counter;
+
+        public DashboardController(RequestCounter counter)
+        {
+            _counter = counter;
+        }
+
         public IActionResult Index()
         {
-            return View();
+            var topPaths = _counter.GetTop(5);
+
+            return View(topPaths);
         }
     }

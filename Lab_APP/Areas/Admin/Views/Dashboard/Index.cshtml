@@ -1,23 +1,27 @@
-<h1>Panel administratora</h1>
+@model IEnumerable<KeyValuePair<string, long>>
 
-<hr />
+@{
+    ViewData["Title"] = "Dashboard";
+}
 
-<h3>Menu administratora</h3>
+<h1>Panel administracyjny</h1>
 
-<ul>
-    <li>
-        <a asp-area="Admin"
-           asp-controller="Authors"
-           asp-action="Index">
-            Zarządzanie autorami
-        </a>
-    </li>
+<h2>5 najpopularniejszych ścieżek</h2>
 
-    <li>
-        <a asp-area=""
-           asp-controller="Home"
-           asp-action="Index">
-            Powrót do strony głównej
-        </a>
-    </li>
-</ul>
+<table class="table table-striped">
+<thead>
+<tr>
+    <th>Ścieżka</th>
+    <th>Liczba żądań</th>
+</tr>
+</thead>
+<tbody>
+@foreach (var item in Model)
+{
+    <tr>
+        <td>@item.Key</td>
+        <td>@item.Value</td>
+    </tr>
+}
+</tbody>
+</table>

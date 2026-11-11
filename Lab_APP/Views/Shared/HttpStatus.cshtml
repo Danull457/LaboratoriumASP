@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Błąd HTTP";
+}
+
+<div class="text-center">
+    <h1 class="display-4">
+        Błąd @ViewBag.StatusCode
+    </h1>
+
+    <p class="lead">
+        @ViewBag.ErrorMessage
+    </p>
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-primary">
+        Powrót na stronę główną
+    </a>
+</div>

@@ -1,3 +1,4 @@
+using Lab_APP.Filters;
 using Lab_APP.Models;
 
 namespace Lab_APP;
@@ -14,10 +15,29 @@ public class Program
         builder.Services.AddControllersWithViews();
         
         builder.Services.AddSingleton<RequestStats>(); 
+        builder.Services.AddControllersWithViews(options =>
+        {
+            options.Filters.Add<GlobalExceptionFilter>();
+        });
+        builder.Services.AddScoped<LogActionFilter>();
+        builder.Services.AddSingleton<RequestCounter>();
 
         var app = builder.Build();
+        app.UseMiddleware<RequestCounterMiddleware>();
+        if (!app.Environment.IsDevelopment())
+        {
+            app.UseExceptionHandler("/Home/Error");
+            app.UseHsts();
+        }
+
+        app.UseStatusCodePagesWithReExecute(
+            "/Home/HttpStatus",
+            "?code={0}"
+        );
         
         app.UseMiddleware<RequestTimingMiddleware>();
+        app.UseMiddleware<RequestCounterMiddleware>();
+        
 
         // Configure the HTTP request pipeline.
         if (!app.Environment.IsDevelopment())

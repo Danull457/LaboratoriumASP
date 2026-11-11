@@ -14,6 +14,24 @@ public class HomeController : Controller
     {
         return View();
     }
+    
+    public IActionResult HttpStatus(int code)
+    {
+        Response.StatusCode = code;
+
+        ViewBag.StatusCode = code;
+
+        ViewBag.ErrorMessage = code switch
+        {
+            404 => "Nie znaleziono żądanej strony.",
+            500 => "Wewnętrzny błąd serwera.",
+            403 => "Brak dostępu do zasobu.",
+            401 => "Brak autoryzacji.",
+            _ => "Wystąpił błąd podczas przetwarzania żądania."
+        };
+
+        return View();
+    }
     public IActionResult Docs(string? path)
     {
         ViewBag.Path = path;
@@ -39,6 +57,10 @@ public class HomeController : Controller
                 };
             });
         return View(routes);
+    }
+    public IActionResult Boom()
+    {
+        throw new InvalidOperationException("Celowy wyjątek");
     }
 
     public IActionResult Privacy()
