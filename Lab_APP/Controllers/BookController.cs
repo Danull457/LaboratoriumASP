@@ -6,12 +6,12 @@ namespace Lab_APP.Controllers;
 
 [ServiceFilter(typeof(LogActionFilter))]
 [MeasureTime]
-public class BookController : Controller
+public class BookController(IBookService service) : Controller
 {
     // GET
     public IActionResult Index()
     {
-        return View(BookStoreMemory.Books);
+        return View(service.GetBooks());
     }
     
     [HttpGet("/archive/{year:int}/{month:int:range(1,12)}")]
@@ -46,9 +46,8 @@ public class BookController : Controller
             return View(model);
         }
         
-        BookStoreMemory.Books.Add(new Book()
+        service.CreateBook(new Book()
         {
-            Id = BookStoreMemory.Books.Max(b => b.Id) + 1,
             Title = model.Title,
             Isbn = model.Isbn,
             Author =  model.Author,

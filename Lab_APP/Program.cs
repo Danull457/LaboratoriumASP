@@ -1,5 +1,7 @@
 using Lab_APP.Filters;
 using Lab_APP.Models;
+using Lab_APP.Models.Ef;
+using Microsoft.EntityFrameworkCore;
 
 namespace Lab_APP;
 
@@ -10,7 +12,7 @@ public class Program
     public static void Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
-
+        var connection =builder.Configuration["Database:ConnectionString"];
         // Add services to the container.
         builder.Services.AddControllersWithViews();
         
@@ -21,6 +23,10 @@ public class Program
         });
         builder.Services.AddScoped<LogActionFilter>();
         builder.Services.AddSingleton<RequestCounter>();
+
+        builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite(connection));
+        
+        builder.Services.AddScoped<IBookService, EfBookService>();
 
         var app = builder.Build();
         app.UseMiddleware<RequestCounterMiddleware>();
