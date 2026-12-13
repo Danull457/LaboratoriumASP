@@ -24,7 +24,7 @@ public class Program
         builder.Services.AddScoped<LogActionFilter>();
         builder.Services.AddSingleton<RequestCounter>();
 
-        builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite(connection));
+        builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite(builder.Configuration.GetConnectionString("Default")));
         
         builder.Services.AddScoped<IBookService, EfBookService>();
 
