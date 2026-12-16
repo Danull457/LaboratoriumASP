@@ -1,9 +1,11 @@
+using BookStore.Web.Gravity.Data;
 using Lab_APP.Filters;
 using Lab_APP.Models;
 using Lab_APP.Models.Ef;
 using Microsoft.EntityFrameworkCore;
 using Lab_APP.Services;
 using IBookService = Lab_APP.Services.IBookService;
+
 
 namespace Lab_APP;
 
@@ -27,6 +29,9 @@ public class Program
         builder.Services.AddSingleton<RequestCounter>();
 
         builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite(builder.Configuration.GetConnectionString("Default")));
+        builder.Services.AddDbContext<GravityContext>(options =>
+            options.UseSqlite(
+                builder.Configuration.GetConnectionString("Gravity")));
         
         builder.Services.AddScoped<IBookService, BookService>();
         

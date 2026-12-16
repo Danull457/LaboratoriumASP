@@ -55,6 +55,90 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/Blażej/RiderProjects/LaboratoriumASP/Lab_APP/Areas/Gravity/Views/Authors/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xBdXRob3JzXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Blażej/RiderProjects/LaboratoriumASP/Lab_APP/Areas/Gravity/Views/Authors/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xBdXRob3JzXERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Blażej/RiderProjects/LaboratoriumASP/Lab_APP/Areas/Gravity/Views/Authors/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xBdXRob3JzXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Blażej/RiderProjects/LaboratoriumASP/Lab_APP/Areas/Gravity/Views/Authors/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xBdXRob3JzXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Blażej/RiderProjects/LaboratoriumASP/Lab_APP/Areas/Gravity/Views/Authors/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xBdXRob3JzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Blażej/RiderProjects/LaboratoriumASP/Lab_APP/Areas/Gravity/Views/BookLanguage/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xCb29rTGFuZ3VhZ2VcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Blażej/RiderProjects/LaboratoriumASP/Lab_APP/Areas/Gravity/Views/BookLanguage/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xCb29rTGFuZ3VhZ2VcRGVsZXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Blażej/RiderProjects/LaboratoriumASP/Lab_APP/Areas/Gravity/Views/BookLanguage/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xCb29rTGFuZ3VhZ2VcRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Blażej/RiderProjects/LaboratoriumASP/Lab_APP/Areas/Gravity/Views/BookLanguage/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xCb29rTGFuZ3VhZ2VcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Blażej/RiderProjects/LaboratoriumASP/Lab_APP/Areas/Gravity/Views/BookLanguage/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xCb29rTGFuZ3VhZ2VcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Blażej/RiderProjects/LaboratoriumASP/Lab_APP/Areas/Gravity/Views/Books/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xCb29rc1xDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Blażej/RiderProjects/LaboratoriumASP/Lab_APP/Areas/Gravity/Views/Books/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xCb29rc1xEZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Blażej/RiderProjects/LaboratoriumASP/Lab_APP/Areas/Gravity/Views/Books/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xCb29rc1xEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Blażej/RiderProjects/LaboratoriumASP/Lab_APP/Areas/Gravity/Views/Books/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xCb29rc1xFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Blażej/RiderProjects/LaboratoriumASP/Lab_APP/Areas/Gravity/Views/Books/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xCb29rc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Blażej/RiderProjects/LaboratoriumASP/Lab_APP/Areas/Gravity/Views/Books/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xCb29rc1xfVmlld0ltcG9ydHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Blażej/RiderProjects/LaboratoriumASP/Lab_APP/Areas/Gravity/Views/Publishers/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xQdWJsaXNoZXJzXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Blażej/RiderProjects/LaboratoriumASP/Lab_APP/Areas/Gravity/Views/Publishers/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xQdWJsaXNoZXJzXERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Blażej/RiderProjects/LaboratoriumASP/Lab_APP/Areas/Gravity/Views/Publishers/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xQdWJsaXNoZXJzXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Blażej/RiderProjects/LaboratoriumASP/Lab_APP/Areas/Gravity/Views/Publishers/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xQdWJsaXNoZXJzXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Blażej/RiderProjects/LaboratoriumASP/Lab_APP/Areas/Gravity/Views/Publishers/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xQdWJsaXNoZXJzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/Blażej/RiderProjects/LaboratoriumASP/Lab_APP/Views/Book/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQm9va1xDcmVhdGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
