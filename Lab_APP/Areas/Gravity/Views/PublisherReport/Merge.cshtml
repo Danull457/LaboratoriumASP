@@ -1,0 +1,44 @@
+@model IEnumerable<Lab_APP.Areas.Gravity.Models.PublisherReport>
+
+@{
+    ViewData["Title"] = "Łączenie wydawców";
+}
+
+<h1>Łączenie wydawców</h1>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<form asp-action="Merge" method="post">
+    <div class="form-group mb-3">
+        <label>Wydawca do usunięcia (duplikat)</label>
+        <select name="sourceId" class="form-control" required>
+            @foreach (var publisher in Model)
+            {
+                <option value="@publisher.PublisherId">
+                    @publisher.PublisherName
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Wydawca docelowy</label>
+        <select name="targetId" class="form-control" required>
+            @foreach (var publisher in Model)
+            {
+                <option value="@publisher.PublisherId">
+                    @publisher.PublisherName
+                </option>
+            }
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Połącz wydawców
+    </button>
+</form>

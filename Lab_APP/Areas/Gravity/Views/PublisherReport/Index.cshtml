@@ -1,0 +1,30 @@
+@model IEnumerable<Lab_APP.Areas.Gravity.Models.PublisherReport>
+
+@{
+    ViewData["Title"] = "Raport wydawców";
+}
+
+<h1>Raport wydawców</h1>
+<a asp-action="Merge" class="btn btn-warning mb-3">
+    Połącz zduplikowanych wydawców
+</a>
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>ID wydawcy</th>
+        <th>Nazwa wydawcy</th>
+        <th>Liczba książek</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var publisher in Model)
+    {
+        <tr>
+            <td>@publisher.PublisherId</td>
+            <td>@publisher.PublisherName</td>
+            <td>@publisher.BookCount</td>
+        </tr>
+    }
+    </tbody>
+</table>
