@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
 
-namespace BookStore.Web.Gravity.Models;
+namespace Lab_APP.Areas.Gravity.Models;
 
 [ModelMetadataType(typeof(BookMetadata))]
 public partial class Book

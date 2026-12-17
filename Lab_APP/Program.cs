@@ -1,4 +1,5 @@
 using BookStore.Web.Gravity.Data;
+using Lab_APP.Areas.Gravity.Data;
 using Lab_APP.Filters;
 using Lab_APP.Models;
 using Lab_APP.Models.Ef;
@@ -37,6 +38,9 @@ public class Program
         
        
 
+        builder.Services.AddDbContext<GravityDBContext>(o =>
+            o.UseSqlite(builder.Configuration.GetConnectionString("Gravity")));
+        
         var app = builder.Build();
         app.UseMiddleware<RequestCounterMiddleware>();
         if (!app.Environment.IsDevelopment())
