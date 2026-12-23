@@ -5,6 +5,7 @@ using Lab_APP.Models.Ef;
 using Microsoft.EntityFrameworkCore;
 using Lab_APP.Services;
 using IBookService = Lab_APP.Services.IBookService;
+using Microsoft.AspNetCore.Identity;
 
 
 namespace Lab_APP;
@@ -13,7 +14,7 @@ namespace Lab_APP;
 
 public class Program
 {
-    public static void Main(string[] args)
+    public static async Task Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
         var connection =builder.Configuration["Database:ConnectionString"];
@@ -39,7 +40,42 @@ public class Program
 
         builder.Services.AddDbContext<GravityContext>(o =>
             o.UseSqlite(builder.Configuration.GetConnectionString("Gravity")));
+        
+        builder.Services.AddIdentity<IdentityUser, IdentityRole>(o =>
+            {
+                o.Password.RequiredLength = 8;
+                o.Password.RequireDigit = true;
+                o.Password.RequireUppercase = true;
+                o.Password.RequireNonAlphanumeric = false;
+                o.User.RequireUniqueEmail = true;
+                o.Lockout.MaxFailedAccessAttempts = 5;
+            })
+            .AddEntityFrameworkStores<AppDbContext>()
+            .AddDefaultTokenProviders();
+
+        builder.Services.ConfigureApplicationCookie(o =>
+        {
+            o.LoginPath = "/Account/Login";
+            o.AccessDeniedPath = "/Account/AccessDenied";
+        });
+        
+        builder.Services.AddAuthorization(o =>
+        {
+            o.AddPolicy("AdminOnly",
+                p => p.RequireRole("Admin"));
+
+            o.AddPolicy("CanDeleteBooks",
+                p => p.RequireRole("Admin")
+                    .RequireClaim("permission", "books.delete"));
+        });
+        
         var app = builder.Build();
+        
+        using (var scope = app.Services.CreateScope())
+        {
+            await DbSeeder.InitializeAsync(
+                scope.ServiceProvider);
+        }
         app.UseMiddleware<RequestCounterMiddleware>();
         if (!app.Environment.IsDevelopment())
         {
@@ -67,6 +103,8 @@ public class Program
         app.UseHttpsRedirection();
         app.UseRouting();
 
+        app.UseAuthentication();
+        
         app.UseAuthorization();
 
         app.MapStaticAssets();

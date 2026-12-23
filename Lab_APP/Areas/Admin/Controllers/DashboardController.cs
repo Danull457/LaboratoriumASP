@@ -1,10 +1,12 @@
 using Lab_APP.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
+
 
 namespace Lab_APP.Areas.Admin.Controllers;
 
 
-    [Area("Admin")]
+    [Area("Admin")][Authorize(Policy = "AdminOnly")]
     public class DashboardController : Controller
     {
       

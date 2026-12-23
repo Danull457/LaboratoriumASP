@@ -3,6 +3,7 @@ using Lab_APP.Models;
 using Lab_APP.Services;
 using Microsoft.AspNetCore.Mvc;
 using IBookService = Lab_APP.Services.IBookService;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Lab_APP.Controllers;
 
@@ -32,14 +33,14 @@ public async Task<IActionResult> Details(int id)
 }
 
 // Formularz dodawania
-[HttpGet]
+[HttpGet][Authorize]
 public IActionResult Create()
 {
     return View();
 }
 
 // Zapis nowej książki
-[HttpPost]
+[HttpPost][Authorize]
 [ValidateAntiForgeryToken]
 public async Task<IActionResult> Create(BookFormViewModel model)
 {
@@ -72,7 +73,7 @@ public async Task<IActionResult> Create(BookFormViewModel model)
 }
 
 // Formularz edycji
-[HttpGet]
+[HttpGet][Authorize(Roles = "Admin")]
 public async Task<IActionResult> Edit(int id)
 {
     var book = await service.GetByIdAsync(id);
@@ -96,7 +97,7 @@ public async Task<IActionResult> Edit(int id)
 }
 
 // Zapis zmian
-[HttpPost]
+[HttpPost][Authorize(Roles = "Admin")]
 [ValidateAntiForgeryToken]
 public async Task<IActionResult> Edit(int id, BookFormViewModel model)
 {
@@ -137,7 +138,7 @@ public async Task<IActionResult> Edit(int id, BookFormViewModel model)
 }
 
 // Potwierdzenie usunięcia
-[HttpGet]
+[HttpGet][Authorize(Policy = "CanDeleteBooks")]
 public async Task<IActionResult> Delete(int id)
 {
     var book = await service.GetByIdAsync(id);
@@ -149,7 +150,7 @@ public async Task<IActionResult> Delete(int id)
 }
 
 // Usuwanie książki
-[HttpPost, ActionName("Delete")]
+[HttpPost, ActionName("Delete")][Authorize(Policy = "CanDeleteBooks")]
 [ValidateAntiForgeryToken]
 public async Task<IActionResult> DeleteConfirmed(int id)
 {

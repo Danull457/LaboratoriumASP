@@ -1,8 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Lab_APP.Areas.Admin.Controllers;
 
-[Area("Admin")]
+[Area("Admin")][Authorize(Policy = "AdminOnly")]
 public class AuthorsController : Controller
 {
     private static List<string> authors = new List<string>
